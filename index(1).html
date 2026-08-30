@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TapReview NZ — Turn happy customers into 5-star reviews</title>
+<meta name="description" content="TapReview NZ NFC Google review stands for local businesses. Tap, review, grow.">
+<style>
+:root{--ink:#101828;--muted:#667085;--line:#e6e8ec;--bg:#f7f8fa;--card:#fff;--accent:#635bff;--accent2:#5148e5;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{text-decoration:none;color:inherit}.container{width:min(1120px,calc(100% - 36px));margin:auto}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f1f3;background:#fff;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.7px}.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:650}.navlinks a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;font-size:15px;transition:.2s}.btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 24px #635bff26}.btn.primary:hover{background:var(--accent2);transform:translateY(-1px)}.btn.dark{background:var(--ink);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line)}
+.hero{background:linear-gradient(180deg,#f7f6ff 0,#fff 78%);padding:82px 0 74px;text-align:center}.pill{display:inline-flex;background:#ecebff;color:#4c45c7;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:20px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-4px;max-width:850px;margin:0 auto 22px}.hero h1 span{color:var(--accent)}.hero p{font-size:19px;color:var(--muted);max-width:650px;margin:0 auto 30px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.trust{margin-top:26px;color:#8a93a3;font-size:13px;font-weight:650}
+.section{padding:78px 0}.soft{background:var(--bg)}.center{text-align:center}.eyebrow{color:var(--accent);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:1.4px}.section h2{font-size:clamp(31px,4vw,48px);letter-spacing:-2px;line-height:1.05;margin:10px 0 14px}.lead{color:var(--muted);max-width:650px;margin:0 auto 42px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.step,.price,.feature,.faq{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px}.num{width:38px;height:38px;border-radius:11px;background:#ecebff;color:#4c45c7;display:grid;place-items:center;font-weight:900;margin-bottom:20px}.step h3,.feature h3{margin:0 0 8px}.step p,.feature p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.icon{font-size:26px;margin-bottom:14px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.price{position:relative}.price.pop{border:2px solid var(--accent);box-shadow:0 15px 45px #635bff18}.badge{position:absolute;top:18px;right:18px;background:var(--accent);color:#fff;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900}.price h3{font-size:20px;margin:0}.price .amount{font-size:43px;font-weight:950;letter-spacing:-2px;margin:12px 0 3px}.price .small{color:var(--muted);font-size:13px}.price ul{padding:0;margin:22px 0;list-style:none}.price li{margin:11px 0;font-size:14px}.price li:before{content:"✓";color:#16a34a;font-weight:900;margin-right:9px}.price .btn{width:100%}
+.order{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}.orderbox,.summary{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}.field{margin-bottom:16px}.field label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #d9dde5;border-radius:11px;padding:13px 14px;font:inherit;outline:none;background:#fff}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #635bff16}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qty{display:flex;gap:9px;flex-wrap:wrap}.qty label{border:1px solid var(--line);padding:10px 13px;border-radius:10px;cursor:pointer;font-weight:750;font-size:13px}.qty input{display:none}.qty input:checked+span{color:var(--accent)}.qty label:has(input:checked){border-color:var(--accent);background:#f5f4ff}.summary{position:sticky;top:95px;background:#101828;color:#fff;border-color:#101828}.summary .muted{color:#b8c0cc}.sumline{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #273243}.total{font-size:28px;font-weight:900;display:flex;justify-content:space-between;padding-top:18px}.summary .btn{width:100%;margin-top:20px;background:#fff;color:#101828}.note{font-size:12px;color:#98a2b3;margin-top:12px}
+.faqs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.faq summary{font-weight:850;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
+.cta{padding:78px 0;background:#101828;color:#fff;text-align:center}.cta p{color:#b8c0cc}.cta .btn{margin-top:12px}
+footer{padding:30px 0;color:#8a93a3;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;right:18px;bottom:18px;background:#101828;color:#fff;padding:14px 17px;border-radius:12px;display:none;z-index:20;box-shadow:0 15px 40px #0002}
+@media(max-width:800px){.navlinks a:not(.btn){display:none}.hero{padding:62px 0}.hero h1{letter-spacing:-2.5px}.steps,.features,.pricing,.order,.faqs{grid-template-columns:1fr}.summary{position:static}.grid2{grid-template-columns:1fr}.section{padding:58px 0}.price.pop{order:-1}}
+</style>
+</head>
+<body>
+<nav><div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="logo" href="#">TapReview <span>NZ</span></a><div class="navlinks"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn primary" href="#order">Get yours</a></div></div></nav>
+
+<header class="hero">
+<div class="container">
+<div class="pill">🇳🇿 Made for NZ businesses</div>
+<h1>Turn happy customers into <span>5-star reviews.</span></h1>
+<p>Make leaving a Google review effortless. Customers tap your TapReview stand and go straight to your review page — no searching, no typing.</p>
+<div class="actions"><a class="btn primary" href="#order">Get your stand →</a><a class="btn ghost" href="#how">See how it works</a></div>
+<div class="trust">No app · No monthly subscription · One-time purchase</div>
+</div>
+</header>
+
+<section class="section" id="how"><div class="container center"><div class="eyebrow">How it works</div><h2>One tap. One review. Done.</h2><p class="lead">A simple way to turn great customer experiences into more Google reviews.</p>
+<div class="steps">
+<div class="step"><div class="num">01</div><h3>Place it</h3><p>Put your TapReview stand somewhere customers can easily see it.</p></div>
+<div class="step"><div class="num">02</div><h3>Customer taps</h3><p>They tap their compatible phone on the NFC stand.</p></div>
+<div class="step"><div class="num">03</div><h3>Google opens</h3><p>Their phone opens your Google review link.</p></div>
+<div class="step"><div class="num">04</div><h3>They review</h3><p>Happy customers can leave a review in seconds.</p></div>
+</div></div></section>
+
+<section class="section soft"><div class="container"><div class="center"><div class="eyebrow">Why TapReview</div><h2>Remove the friction.</h2><p class="lead">Your customers might love your business — they just need an easy way to show it.</p></div>
+<div class="features">
+<div class="feature"><div class="icon">📱</div><h3>One-tap experience</h3><p>Make the journey from your counter to your Google review page as simple as possible.</p></div>
+<div class="feature"><div class="icon">⚡</div><h3>Fast & simple</h3><p>No app download. No account setup. Just tap and review.</p></div>
+<div class="feature"><div class="icon">⭐</div><h3>Built for reviews</h3><p>Put your review request directly in front of customers at the right moment.</p></div>
+</div></div></section>
+
+<section class="section" id="pricing"><div class="container"><div class="center"><div class="eyebrow">Pricing</div><h2>Simple pricing. No subscriptions.</h2><p class="lead">Start with one stand or outfit your whole business.</p></div>
+<div class="pricing">
+<div class="price"><h3>1 Stand</h3><div class="amount">$30</div><div class="small">one-time purchase</div><ul><li>1 NFC review stand</li><li>Google review link setup</li><li>Ready to use</li></ul><a class="btn dark" href="#order" data-plan="1">Choose 1</a></div>
+<div class="price pop"><div class="badge">MOST POPULAR</div><h3>5 Stands</h3><div class="amount">$130</div><div class="small">$26 each · save $20</div><ul><li>5 NFC review stands</li><li>Great for multiple counters</li><li>One-time purchase</li></ul><a class="btn primary" href="#order" data-plan="5">Choose 5</a></div>
+<div class="price"><h3>10+ Stands</h3><div class="amount">$25</div><div class="small">per stand</div><ul><li>10 or more stands</li><li>Best price per stand</li><li>Ideal for multiple locations</li></ul><a class="btn dark" href="#order" data-plan="10">Choose 10+</a></div>
+</div></div></section>
+
+<section class="section soft" id="order"><div class="container"><div class="center"><div class="eyebrow">Order</div><h2>Get your TapReview stand.</h2><p class="lead">Fill this in and we'll have everything needed to process your order.</p></div>
+<div class="order">
+<form class="orderbox" id="orderForm">
+<div class="field"><label>Business name *</label><input id="business" required placeholder="Your business name"></div>
+<div class="grid2"><div class="field"><label>Your name *</label><input id="name" required placeholder="Your name"></div><div class="field"><label>Phone *</label><input id="phone" required placeholder="021 123 4567"></div></div>
+<div class="field"><label>Email *</label><input id="email" type="email" required placeholder="you@business.co.nz"></div>
+<div class="field"><label>Google review link *</label><input id="google" required placeholder="Paste your Google review link"></div>
+<div class="field"><label>Quantity</label><div class="qty">
+<label><input type="radio" name="qty" value="1" checked><span>1 stand — $30</span></label>
+<label><input type="radio" name="qty" value="5"><span>5 stands — $130</span></label>
+<label><input type="radio" name="qty" value="10"><span>10+ — $25 each</span></label>
+</div></div>
+<div class="field"><label>Notes</label><textarea id="notes" rows="3" placeholder="Anything else you'd like us to know?"></textarea></div>
+<button class="btn primary" style="width:100%" type="submit">Submit order request →</button>
+</form>
+<div class="summary"><div class="eyebrow" style="color:#a9a4ff">Your order</div><h2 style="font-size:32px;margin-top:8px">TapReview NZ</h2>
+<div class="sumline"><span class="muted">Quantity</span><strong id="sumQty">1 stand</strong></div>
+<div class="sumline"><span class="muted">Price</span><strong id="sumPrice">$30 NZD</strong></div>
+<div class="total"><span>Total</span><span id="sumTotal">$30</span></div>
+<button class="btn" type="button" onclick="document.getElementById('orderForm').requestSubmit()">Continue →</button>
+<div class="note">Demo checkout: this test site records the order request locally in your browser. Connect Stripe/payment processing before accepting real payments.</div>
+</div></div></div></section>
+
+<section class="section" id="faq"><div class="container"><div class="center"><div class="eyebrow">FAQ</div><h2>Questions, answered.</h2></div><div class="faqs">
+<details class="faq"><summary>Does the customer need an app?</summary><p>No. They can tap with a compatible smartphone and the review link opens in their browser.</p></details>
+<details class="faq"><summary>Is there a monthly fee?</summary><p>No. TapReview stands are sold as a one-time purchase.</p></details>
+<details class="faq"><summary>Can I order multiple stands?</summary><p>Yes. Choose 5 or 10+ in the order form. For larger orders, you can add a note and we'll arrange the details.</p></details>
+<details class="faq"><summary>Can the stand be branded?</summary><p>Yes. Custom branding can be offered depending on the design and order size.</p></details>
+</div></div></section>
+
+<section class="cta"><div class="container"><h2 style="font-size:44px;letter-spacing:-2px;margin:0">Tap. Review. Grow.</h2><p>Make it easier for happy customers to leave a review.</p><a class="btn primary" href="#order">Get your TapReview stand →</a></div></section>
+<footer><div class="container foot"><div>© 2026 TapReview NZ</div><div>Auckland, New Zealand · Tap. Review. Grow.</div></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const prices={1:30,5:130,10:250};
+function update(){
+ const q=document.querySelector('input[name="qty"]:checked').value;
+ const p=prices[q];
+ document.getElementById('sumQty').textContent=q==='10'?'10+ stands':q+' stand'+(q==='1'?'':'s');
+ document.getElementById('sumPrice').textContent=q==='10'?'$25 NZD each':'$'+p+' NZD';
+ document.getElementById('sumTotal').textContent=q==='10'?'$250+':'$'+p;
+}
+document.querySelectorAll('input[name="qty"]').forEach(x=>x.addEventListener('change',update));
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{document.querySelector(`input[name="qty"][value="${b.dataset.plan}"]`).checked=true;update()}));
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const q=document.querySelector('input[name="qty"]:checked').value;
+ const data={business:business.value,name:name.value,phone:phone.value,email:email.value,google:google.value,quantity:q,notes:notes.value,submitted:new Date().toISOString()};
+ localStorage.setItem('tapreview_demo_order',JSON.stringify(data));
+ const toast=document.getElementById('toast');toast.textContent='Order request saved on this device ✓';toast.style.display='block';setTimeout(()=>toast.style.display='none',3500);
+});
+update();
+</script>
+</body></html>
